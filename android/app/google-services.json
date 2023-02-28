@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "911367822438",
+    "project_id": "ngokraft112023",
+    "storage_bucket": "ngokraft112023.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:911367822438:android:4e529cd85f3570e376a1a7",
+        "android_client_info": {
+          "package_name": "com.example.ngokraft"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "911367822438-llorlo5au3fh3l2cr4ip6jdkesfan9vf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-KRmGLbejt2CXmjqEL9CF4iNP5GTuZUI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "911367822438-llorlo5au3fh3l2cr4ip6jdkesfan9vf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "911367822438-d5d5pfsgc9e8u5qnici6sd613s11j5gb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ngokraft"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
