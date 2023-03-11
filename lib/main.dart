@@ -8,6 +8,8 @@ import 'package:ngokraft/pages/Donation/donations_page.dart';
 import 'package:ngokraft/pages/login/authenticationRepo.dart';
 import 'package:ngokraft/pages/login/loginpage/login_page.dart';
 import 'package:ngokraft/routes/mainRoutes.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'blocs/internet_bloc.dart';
 
 Future main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,24 +28,27 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      theme: ThemeData(brightness: Brightness.dark),
-      scrollBehavior: MyCustomScrollBehavior(),
-      debugShowCheckedModeBanner: false,
-      routes: {
-        "/": (context) => LoginPage(),
-        RouteMe.donationsPage: (context) => const TopDonorApp(),
-        RouteMe.donationsPage: (context) => const ReorderListView(),
-        RouteMe.refreshDonAnimation: (context) => const DonAnimation(),
-      },
+    return BlocProvider(
+      create: (context) => InternetBloc(),
+      child: GetMaterialApp(
+        theme: ThemeData(brightness: Brightness.dark),
+        scrollBehavior: MyCustomScrollBehavior(),
+        debugShowCheckedModeBanner: false,
+        routes: {
+          "/": (context) => LoginPage(),
+          RouteMe.donationsPage: (context) => const TopDonorApp(),
+          RouteMe.donationsPage: (context) => const ReorderListView(),
+          RouteMe.refreshDonAnimation: (context) => const DonAnimation(),
+        },
+      ),
     );
   }
 }
 
 class MyCustomScrollBehavior extends MaterialScrollBehavior {
   @override
-  Widget buildOverscrollIndicator(
-      BuildContext context, Widget child, ScrollableDetails details) {
+  Widget buildOverscrollIndicator(BuildContext context, Widget child,
+      ScrollableDetails details) {
     return child;
   }
 }

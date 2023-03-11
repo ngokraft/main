@@ -38,15 +38,15 @@ dependencies:
   cupertino_icons: ^1.0.2
   cupertino_date_time_picker:
 
-  intl: ^0.18.0
-  provider: ^6.0.5
-  shrine_images: ^2.0.2
-  google_fonts: ^4.0.1
-  backdrop: ^0.8.1
+  intl:
+  provider:
+  shrine_images:
+  google_fonts:
+  backdrop:
   shimmer:
   shimmer_container:
   shimmer_animation:
-  auto_reload: ^1.1.0
+  auto_reload:
   flutter_staggered_grid_view:
   carousel_slider:
   font_awesome_flutter:
@@ -57,7 +57,7 @@ dependencies:
   flutter_firebase_firestore:
   cloud_firestore:
   line_icons:
-  swipe: ^0.0.1
+  swipe:
   sliding_up_panel:
   like_button:
   rive:
@@ -75,9 +75,8 @@ dependencies:
   image_cropper:
   spring_button:
   get:
-  video_trimmer:
   flutter_otp_text_field:
-  animated_flip_counter: ^0.2.5
+  animated_flip_counter:
   icons_launcher:
   flutter_launcher_icons_maker:
   bloc:
@@ -86,6 +85,10 @@ dependencies:
   bloc_presentation:
   meta:
   equatable:
+  connectivity:
+  very_good_analysis:
+  marquee:
+  video_trimmer:
 
 dev_dependencies:
   flutter_test:
