@@ -68,7 +68,7 @@ class DefaultFirebaseOptions {
     projectId: 'ngokraft112023',
     storageBucket: 'ngokraft112023.appspot.com',
     iosClientId: '911367822438-d5d5pfsgc9e8u5qnici6sd613s11j5gb.apps.googleusercontent.com',
-    iosBundleId: 'com.example.ngokraft',
+    iosBundleId: 'com.ngokraft.rishiaditya',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -78,6 +78,6 @@ class DefaultFirebaseOptions {
     projectId: 'ngokraft112023',
     storageBucket: 'ngokraft112023.appspot.com',
     iosClientId: '911367822438-d5d5pfsgc9e8u5qnici6sd613s11j5gb.apps.googleusercontent.com',
-    iosBundleId: 'com.example.ngokraft',
+    iosBundleId: 'com.ngokraft.rishiaditya',
   );
 }

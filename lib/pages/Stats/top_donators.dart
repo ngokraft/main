@@ -1,5 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:ngokraft/pages/Donation/donations.dart';
 import 'package:ngokraft/pages/Stats/shimmer_top_donators.dart';
+import 'package:ngokraft/routes/bottomNav.dart';
 import 'package:ngokraft/routes/mainRoutes.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../data_classes/GRdatabase.dart';
@@ -39,25 +43,43 @@ class _TopDonorState extends State<TopDonorApp> {
             child: RefreshIndicator(
               onRefresh: refresh,
               child: CustomScrollView(
+                physics: BouncingScrollPhysics(parent: BouncingScrollPhysics()),
                 slivers: [
                   SliverAppBar(
-                    automaticallyImplyLeading: false,
+                    automaticallyImplyLeading: true,
                     shadowColor: Colors.transparent,
                     backgroundColor: const Color(0xfff171717),
-                    title: Shimmer.fromColors(
-                      baseColor: Colors.yellowAccent,
-                      highlightColor: Colors.pinkAccent,
-                      child: const Text(
-                        "Global Ranks",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
+                    title: Row(
+                      children: [
+                        InkWell(
+                          child: Icon(
+                            CupertinoIcons.back,
+                            size: 28.sp,
+                            color: Colors.white.withOpacity(0.8),
+                          ),
+                          onTap: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => NavBar()));
+                          },
                         ),
-                      ),
+                        SizedBox(
+                          width: 15.w,
+                        ),
+                        Shimmer.fromColors(
+                          baseColor: Colors.yellowAccent,
+                          highlightColor: Colors.pinkAccent,
+                          child: Text(
+                            "Global Ranks",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 30.sp,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     elevation: 0,
-                    expandedHeight: 20,
+                    expandedHeight: 25.h,
                     pinned: false,
                     floating: true,
                     snap: true,
@@ -67,10 +89,10 @@ class _TopDonorState extends State<TopDonorApp> {
                   ),
                   SliverToBoxAdapter(
                     child: Container(
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 20),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 0),
+                      margin: EdgeInsets.symmetric(
+                          horizontal: 10.w, vertical: 20.h),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 10.w, vertical: 0.h),
                       width: MediaQuery.of(context).size.width,
                       height: MediaQuery.of(context).size.height / 5,
                       decoration: BoxDecoration(
@@ -89,8 +111,8 @@ class _TopDonorState extends State<TopDonorApp> {
                           boxShadow: [
                             BoxShadow(
                               color: const Color(0xfffFCDBCA).withOpacity(0.15),
-                              spreadRadius: 5,
-                              blurRadius: 3,
+                              spreadRadius: 5.r,
+                              blurRadius: 3.r,
                               offset: const Offset(0, 0),
                             ),
                           ]),
@@ -105,15 +127,15 @@ class _TopDonorState extends State<TopDonorApp> {
                                   physics: const NeverScrollableScrollPhysics(),
                                   child: ListTile(
                                     minVerticalPadding: 0,
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        vertical: 0, horizontal: 0),
-                                    visualDensity: const VisualDensity(
-                                        horizontal: 0, vertical: -4),
+                                    contentPadding: EdgeInsets.symmetric(
+                                        vertical: 0.h, horizontal: 0.w),
+                                    visualDensity: VisualDensity(
+                                        horizontal: 0.w, vertical: -4.h),
                                     leading: Text(
                                       'Global Rank ${grstack[index].rank}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 18,
+                                          fontSize: 18.sp,
                                           fontWeight: FontWeight.w600),
                                     ),
                                     trailing: const Icon(
@@ -122,32 +144,32 @@ class _TopDonorState extends State<TopDonorApp> {
                                     ),
                                   ),
                                 ),
-                                const Text(
+                                Text(
                                   'Your Donated Amount',
                                   style: TextStyle(
                                       color: Colors.black,
-                                      fontSize: 22,
+                                      fontSize: 22.sp,
                                       fontWeight: FontWeight.w700),
                                 ),
                                 Text(
                                   "₹${grstack[index].donatedAmount}",
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       color: Colors.black,
-                                      fontSize: 30,
+                                      fontSize: 30.sp,
                                       fontWeight: FontWeight.w700),
                                 ),
-                                const Text(
+                                Text(
                                   "Last donated on ",
                                   style: TextStyle(
                                       color: Colors.black,
-                                      fontSize: 12,
+                                      fontSize: 12.sp,
                                       fontWeight: FontWeight.w600),
                                 ),
                                 Text(
                                   grstack[index].lstDonated,
                                 ),
-                                const SizedBox(
-                                  height: 20,
+                                SizedBox(
+                                  height: 20.h,
                                 )
                               ],
                             );
@@ -156,25 +178,25 @@ class _TopDonorState extends State<TopDonorApp> {
                   ),
                   SliverPadding(
                     padding:
-                        const EdgeInsets.only(left: 20, right: 20, top: 20),
+                        EdgeInsets.only(left: 20.w, right: 20.w, top: 20.h),
                     sliver: SliverToBoxAdapter(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             "Top Donators",
                             style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 21,
+                                fontSize: 21.sp,
                                 fontWeight: FontWeight.w600),
                           ),
                           InkWell(
                             onTap: () => RouteMe.refreshDonAnimation,
-                            child: const Text(
+                            child: Text(
                               "Refresh",
                               style: TextStyle(
                                 color: Colors.blueAccent,
-                                fontSize: 15,
+                                fontSize: 15.sp,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -197,7 +219,7 @@ class _TopDonorState extends State<TopDonorApp> {
                               leading: CircleAvatar(
                                 backgroundColor: Colors.grey,
                                 backgroundImage: AssetImage(grlist[index].logo),
-                                radius: 27,
+                                radius: 27.r,
                               ),
                               title: ((index) == 0 ||
                                       (index + 1) == 2 ||
@@ -206,42 +228,48 @@ class _TopDonorState extends State<TopDonorApp> {
                                       baseColor: Colors.white,
                                       highlightColor: const Color(0xFFEB8000),
                                       child: Text(grlist[index].name,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               color: Colors.white,
-                                              fontSize: 19,
+                                              fontSize: 19.sp,
                                               fontWeight: FontWeight.w600)),
                                     )
                                   : Text(grlist[index].name,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 19,
+                                          fontSize: 19.sp,
                                           fontWeight: FontWeight.w600)),
                               subtitle: Text(grlist[index].dateTime,
-                                  style: const TextStyle(
-                                      color: Colors.grey, fontSize: 14)),
+                                  style: TextStyle(
+                                      color: Colors.grey, fontSize: 14.sp)),
                               trailing: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 0, horizontal: 5),
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 0.h, horizontal: 5.w),
                                 child: Column(
                                   children: [
                                     Text(
                                       "₹${grlist[index].amount}",
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           color: Color.fromARGB(
                                               1000, 207, 205, 193),
-                                          fontSize: 18,
+                                          fontSize: 18.sp,
                                           fontWeight: FontWeight.w600),
                                     ),
                                     CircleAvatar(
-                                      radius: 10,
+                                      radius: 10.r,
                                       backgroundColor: ((index) == 0 ||
                                               (index + 1) == 2 ||
                                               (index + 1) == 3)
                                           ? Colors.blue
                                           : Colors.white,
-                                      child: Text("${index + 1}",style: TextStyle(color: ((index) == 0 ||
-                                          (index + 1) == 2 ||
-                                          (index + 1) == 3)? Colors.white: Colors.black),),
+                                      child: Text(
+                                        "${index + 1}",
+                                        style: TextStyle(
+                                            color: ((index) == 0 ||
+                                                    (index + 1) == 2 ||
+                                                    (index + 1) == 3)
+                                                ? Colors.white
+                                                : Colors.black),
+                                      ),
                                     ),
                                   ],
                                 ),

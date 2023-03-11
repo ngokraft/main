@@ -1,614 +1,617 @@
-// import 'package:flutter/material.dart';
-//
-//
-//
-// class HomeScreen extends StatefulWidget {
-//   @override
-//   _HomeScreenState createState() => _HomeScreenState();
-// }
-//
-// class _HomeScreenState extends State<HomeScreen> {
-//   final List<Map<String, String>> popular = [
-//     {'img': 'assets/rain.jpg', "name": 'Rain Forest', "city": 'Costa Rica'},
-//     {'img': 'assets/img2.jpg', "name": 'Lake Louise', "city": 'Canada'},
-//     {'img': 'assets/pli.jpg', "name": 'Plitivice Lakes', "city": 'Croatia'},
-//     {'img': 'assets/skydu.jpg', "name": 'Dubai', "city": 'UAE'},
-//     {'img': 'assets/img3.jpg', "name": 'Effil Tower', "city": 'Paris'},
-//     {'img': 'assets/pyr.jpg', "name": 'Pyramids', "city": 'Edypt'},
-//     {'img': 'assets/img33.jpg', "name": 'island', "city": 'scandinavia'},
-//     {'img': 'assets/biza.jpg', "name": 'Biza Tower', "city": 'Italy'},
-//   ];
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: Colors.white,
-//       appBar: AppBar(
-//         elevation: 0,
-//         backgroundColor: Colors.white,
-//         leading: const Icon(
-//           Icons.menu,
-//           color: Colors.black,
-//         ),
-//         actions: [
-//           Container(
-//             padding: const EdgeInsets.all(10),
-//             height: 40,
-//             child: Image.asset('assets/pp.jpg'),
-//           ),
-//         ],
-//       ),
-//       body: ListView(
-//         children: [
-//           const SizedBox(
-//             height: 20,
-//           ),
-//           Padding(
-//             padding: const EdgeInsets.symmetric(horizontal: 20),
-//             child: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 Container(
-//                   height: 40,
-//                   width: MediaQuery.of(context).size.width,
-//                   child: TextField(
-//                     decoration: InputDecoration(
-//                       prefixIcon: const Icon(
-//                         Icons.search,
-//                       ),
-//                       border: const OutlineInputBorder(
-//                         borderSide: BorderSide(
-//                           width: 0,
-//                           style: BorderStyle.none,
-//                         ),
-//                       ),
-//                       filled: true,
-//                       fillColor: Colors.grey[300],
-//                       hintText: 'Search here...',
-//                       contentPadding: const EdgeInsets.symmetric(vertical: 9),
-//                     ),
-//                   ),
-//                 ),
-//                 const SizedBox(
-//                   height: 20,
-//                 ),
-//                 const Text(
-//                   'Explore the world\nwith us!',
-//                   style: TextStyle(
-//                     color: Colors.black,
-//                     fontSize: 30,
-//                   ),
-//                 ),
-//                 const SizedBox(
-//                   height: 30,
-//                 ),
-//                 Row(
-//                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                   children: const [
-//                     Text(
-//                       'New',
-//                       style: TextStyle(color: Colors.black, fontSize: 17),
-//                     ),
-//                     Text(
-//                       'Popular',
-//                       style: TextStyle(color: Colors.red, fontSize: 17),
-//                     ),
-//                     Text(
-//                       'Most Viewed',
-//                       style: TextStyle(color: Colors.black, fontSize: 17),
-//                     ),
-//                     Text(
-//                       'All places',
-//                       style: TextStyle(color: Colors.black, fontSize: 17),
-//                     ),
-//                   ],
-//                 ),
-//                 const SizedBox(
-//                   height: 20,
-//                 ),
-//                 StaggeredGridView.countBuilder(
-//                   shrinkWrap: true,
-//                   scrollDirection: Axis.vertical,
-//                   physics: const ScrollPhysics(),
-//                   crossAxisCount: 4,
-//                   itemCount: popular.length,
-//                   itemBuilder: (BuildContext context, int index) => Stack(
-//                     children: [
-//                       ClipRRect(
-//                         child: Image.asset(popular[index]['img']!),
-//                         borderRadius: BorderRadius.circular(10),
-//                       ),
-//                       Positioned(
-//                         bottom: 5,
-//                         left: 10,
-//                         child: Column(
-//                           crossAxisAlignment: CrossAxisAlignment.start,
-//                           children: [
-//                             Text(
-//                               popular[index]['name']!,
-//                               style: const TextStyle(
-//                                 color: Colors.white,
-//                                 fontWeight: FontWeight.bold,
-//                                 fontSize: 20,
-//                               ),
-//                             ),
-//                             Text(
-//                               popular[index]['city']!,
-//                               style: const TextStyle(
-//                                 color: Colors.white,
-//                                 fontSize: 15,
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       )
-//                     ],
-//                   ),
-//                   staggeredTileBuilder: (int index) =>  StaggeredTile.fit(2),
-//                   mainAxisSpacing: 10,
-//                   crossAxisSpacing: 10,
-//                 ),
-//                 const SizedBox(
-//                   height: 30,
-//                 ),
-//               ],
-//             ),
-//           )
-//         ],
-//       ),
-//     );
-//   }
-// }
-
-
-
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:ngokraft/subPages/gallery.dart';
-
-import '../../image_data.dart';
+import 'package:sliding_up_panel/sliding_up_panel.dart';
+import '../../data_classes/GRdatabase.dart';
 
 class Profile extends StatefulWidget {
-  const Profile({Key? key}) : super(key: key);
+  Profile({Key? key}) : super(key: key);
 
   @override
   State<Profile> createState() => _ProfileState();
 }
 
-class _ProfileState extends State<Profile> {
+class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
+  late TabController _tabController;
   @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-        backgroundColor: Colors.black,
-        body: BackgroundStack()
-    );
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
   }
-}
 
-class BackgroundStack extends StatefulWidget {
-  const BackgroundStack({Key? key}) : super(key: key);
-
-  @override
-  State<BackgroundStack> createState() => _BackgroundStackState();
-}
-
-class _BackgroundStackState extends State<BackgroundStack> {
   @override
   Widget build(BuildContext context) {
     return Material(
       child: Scaffold(
         backgroundColor: Colors.black,
-        body: Stack(
+        body: Stack(children: [
+          buildSlidingUpPanel(context),
+          Positioned(
+            top: 650,
+            left: 240,
+            child: Container(
+              width: 120,
+              height: 50,
+              decoration: BoxDecoration(
+                  boxShadow: [BoxShadow(
+                    color: Colors.black.withOpacity(1),
+                    spreadRadius: 10,
+                    blurRadius: 10,
+                    offset: const Offset(0,3),
+                  )],
+                  color: Colors.green, borderRadius: BorderRadius.circular(30)),
+              child: Center(
+                  child: Text(
+                    "Donate Us",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.bold, fontSize: 15),
+                  )),
+            ),
+          ),
+          Positioned(
+            top: 200,
+            left: 240,
+            child: Container(
+              width: 100,
+              height: 30,
+              decoration: BoxDecoration(
+                  boxShadow: [BoxShadow(
+                    color: Colors.black.withOpacity(1),
+                    spreadRadius: 10,
+                    blurRadius: 10,
+                    offset: const Offset(0,3),
+                  )],
+                  color: Colors.green, borderRadius: BorderRadius.circular(30)),
+              child: Center(
+                  child: Text(
+                    "Follow",
+                    style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.bold, fontSize: 15),
+                  )),
+            ),
+          )
+        ]),
+      ),
+    );
+  }
+
+  SlidingUpPanel buildSlidingUpPanel(BuildContext context) {
+    return SlidingUpPanel(
+          maxHeight: MediaQuery.of(context).size.height * 0.6,
+          minHeight: MediaQuery.of(context).size.height * 0.6,
+          parallaxEnabled: true,
+          parallaxOffset: 0.5,
+          body: MiddleVertScroll(),
+          panelBuilder: (controller) => PanelWidget(
+            controller: controller,
+          ),
+          color: Colors.black,
+          panel: Column(
             children: [
-              Positioned(
-                  left: 60, child: Lottie.asset('assets/127223-autumn-plants.json')),
-              const Positioned(
-                top: 80,
-                left: 30,
-                child: CircleAvatar(
-                  backgroundColor: Colors.transparent,
-                  backgroundImage: AssetImage("assets/bg.jpg"),
-                  radius: 35,
-                ),
-              ),
-              Positioned(
-                top: 70,
-                left: 120,
-                child: SizedBox(
-                  width: 245,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              TabBar(
+                  controller: _tabController,
+                  dividerColor: Colors.white,
+                  // indicator: BoxDecoration(borderRadius: BorderRadius.circular(3),color: Color(0xFFF6F3DE),),
+                  physics: const BouncingScrollPhysics(),
+                  indicatorSize: TabBarIndicatorSize.label,
+                  indicatorColor: const Color(0xFFF6F3DE),
+                  isScrollable: true,
+                  labelColor: const Color(0xFFF6F3DE),
+                  tabs: const [
+                    Tab(
+                      text: 'About',
+                    ),
+                    Tab(
+                      text: 'Gallery',
+                    )
+                  ]),
+              Expanded(
+                  child: TabBarView(
+                    controller: _tabController,
                     children: [
-                      Text(
-                        "Texas Foundation Educative Society of Social Welfare",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                            fontSize: 18),
-                      ),
-                      Text(
-                        "U.S.A California STH WH",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                            color: Colors.white.withOpacity(0.8)),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                  top: 190,
-                  left: 20,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        "17K",
-                        style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 20,
+                      SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        child: Column(
+                          children: [
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15, vertical: 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Motto",
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      "We aim to save our planet by growing more and more trees",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    Text(
+                                      "We aim to save our planet by growing more and more trees",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Established on",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color:
+                                            Colors.white.withOpacity(0.8))),
+                                    Text(
+                                      "1989",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Age Limit",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color:
+                                            Colors.white.withOpacity(0.8))),
+                                    Text(
+                                      "15",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Government Verified",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color:
+                                            Colors.white.withOpacity(0.8))),
+                                    Text(
+                                      "Yes",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Gmail",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color:
+                                            Colors.white.withOpacity(0.8))),
+                                    Text(
+                                      "paryavaranamitra@gmail.com",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Website",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "www.parayavaranamitra.com",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Top Members",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "MD -Sumit Panth",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    Text(
+                                      "Chairman -Sumit Panth",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    Text(
+                                      "Assistant -Sumit Panth",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    Text(
+                                      "Vice President -Sumit Panth",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Registered With",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "Registered Number",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Type",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "Trust(Non-Government)",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Registration Number",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "6546531545",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Unique id",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "UA/2018/0187592",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("City of registration",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "Roorkee",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Act Name",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "SR Act - XXL, 1860",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("State of Registration",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "UTTRAKHAND",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Operational Cities",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "10",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("Sector/Key issues",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "Human Rights Labour & Employment, Micro Finance and drinking water",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text("About Us",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "We aim to save our planet by growing moreand more trees.Plants are one of five big groups (kingdoms) of living things. They are autotrophic eukaryotes, which means they have complex cells, and make their own food. Usually they cannot move (not counting growth).Plants include familiar types such as trees, herbs, bushes, grasses, vines, ferns, mosses, and green algae. The scientific study of plants, known as botany, has identified about 350,000 extant (living) species of plants. Fungi and non-green algae are not classified as plants.Most plants grow in the ground, with stems in the air and roots below the surface. Some float on water. The root part absorbs water and some nutrients the plant needs to live and grow. These climb the stem and reach the leaves. The evaporation of water from pores in the leaves pulls water through the plant. This is called transpiration.A plant needs sunlight, carbon dioxide, minerals and water to make food by photosynthesis. A green substance in plants called chlorophyll traps the energy from the Sun needed to make food. Chlorophyll is mostly found in leaves, inside plastids, which are inside the leaf cells. The leaf can be thought of as a food factory. Leaves of plants vary in shape and size, but they are always the plant organ best suited to capture solar energy. Once the food is made in the leaf, it is transported to the other parts of the plant such as stems and roots.[5][6]The word  can also mean the action of putting something in the ground. For example, farmers plant seeds in the field.Plants are one of five big groups (kingdoms) of living things. They are autotrophic eukaryotes, which means they have complex cells, and make their own food. Usually they cannot move (not counting growth).Plants include familiar types such as trees, herbs, bushes, grasses, vines, ferns, mosses, and green algae. The scientific study of plants, known as botany, has identified about 350,000 extant (living) species of plants. Fungi and non-green algae are not classified as plants.Most plants grow in the ground, with stems in the air and roots below the surface. Some float on water. The root part absorbs water and some nutrients the plant needs to live and grow. These climb the stem and reach the leaves. The evaporation of water from pores in the leaves pulls water through the plant. This is called transpiration.A plant needs sunlight, carbon dioxide, minerals and water to make food by photosynthesis. A green substance in plants called chlorophyll traps the energy from the Sun needed to make food. Chlorophyll is mostly found in leaves, inside plastids, which are inside the leaf cells. The leaf can be thought of as a food factory. Leaves of plants vary in shape and size, but they are always the plant organ best suited to capture solar energy. Once the food is made in the leaf, it is transported to the other parts of the plant such as stems and roots.[5][6]The word  can also mean the action of putting something in the ground. For example, farmers plant seeds in the field.Plants are one of five big groups (kingdoms) of living things. They are autotrophic eukaryotes, which means they have complex cells, and make their own food. Usually they cannot move (not counting growth).Plants include familiar types such as trees, herbs, bushes, grasses, vines, ferns, mosses, and green algae. The scientific study of plants, known as botany, has identified about 350,000 extant (living) species of plants. Fungi and non-green algae are not classified as plants.Most plants grow in the ground, with stems in the air and roots below the surface. Some float on water. The root part absorbs water and some nutrients the plant needs to live and grow. These climb the stem and reach the leaves. The evaporation of water from pores in the leaves pulls water through the plant. This is called transpiration.A plant needs sunlight, carbon dioxide, minerals and water to make food by photosynthesis. A green substance in plants called chlorophyll traps the energy from the Sun needed to make food. Chlorophyll is mostly found in leaves, inside plastids, which are inside the leaf cells. The leaf can be thought of as a food factory. Leaves of plants vary in shape and size, but they are always the plant organ best suited to capture solar energy. Once the food is made in the leaf, it is transported to the other parts of the plant such as stems and roots.[5][6]The word  can also mean the action of putting something in the ground. For example, farmers plant seeds in the field.Plants are one of five big groups (kingdoms) of living things. They are autotrophic eukaryotes, which means they have complex cells, and make their own food. Usually they cannot move (not counting growth).Plants include familiar types such as trees, herbs, bushes, grasses, vines, ferns, mosses, and green algae. The scientific study of plants, known as botany, has identified about 350,000 extant (living) species of plants. Fungi and non-green algae are not classified as plants.Most plants grow in the ground, with stems in the air and roots below the surface. Some float on water. The root part absorbs water and some nutrients the plant needs to live and grow. These climb the stem and reach the leaves. The evaporation of water from pores in the leaves pulls water through the plant. This is called transpiration.A plant needs sunlight, carbon dioxide, minerals and water to make food by photosynthesis. A green substance in plants called chlorophyll traps the energy from the Sun needed to make food. Chlorophyll is mostly found in leaves, inside plastids, which are inside the leaf cells. The leaf can be thought of as a food factory. Leaves of plants vary in shape and size, but they are always the plant organ best suited to capture solar energy. Once the food is made in the leaf, it is transported to the other parts of the plant such as stems and roots.[5][6]The word can also mean the action of putting something in the ground. For example, farmers plant seeds in the field.Plants are one of five big groups (kingdoms) of living things. They are autotrophic eukaryotes, which means they have complex cells, and make their own food. Usually they cannot move (not counting growth).Plants include familiar types such as trees, herbs, bushes, grasses, vines, ferns, mosses, and green algae. The scientific study of plants, known as botany, has identified about 350,000 extant (living) species of plants. Fungi and non-green algae are not classified as plants.Most plants grow in the ground, with stems in the air and roots below the surface. Some float on water. The root part absorbs water and some nutrients the plant needs to live and grow. These climb the stem and reach the leaves. The evaporation of water from pores in the leaves pulls water through the plant. This is called transpiration.A plant needs sunlight, carbon dioxide, minerals and water to make food by photosynthesis. A green substance in plants called chlorophyll traps the energy from the Sun needed to make food. Chlorophyll is mostly found in leaves, inside plastids, which are inside the leaf cells. The leaf can be thought of as a food factory. Leaves of plants vary in shape and size, but they are always the plant organ best suited to capture solar energy. Once the food is made in the leaf, it is transported to the other parts of the plant such as stems and roots.[5][6]The word can also mean the action of putting something in the ground. For example, farmers plant seeds in the field.",
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white.withOpacity(0.8)),
+                                    ),
+                                  ],
+                                ))
+                          ],
                         ),
                       ),
-                      Text(
-                        "Volunteers",
-                        style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-                      )
+                      MasonryGridView.count(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 8,
+                        physics: const BouncingScrollPhysics(),
+                        crossAxisSpacing: 8,
+                        itemCount: posts.length,
+                        itemBuilder: (context, index) {
+                          return Column(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(15),
+                                child: Image.network(
+                                  posts[index].imageUrl,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                     ],
-                  )),
-              Positioned(
-                top: 190,
-                left: 130,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      "15000",
-                      style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w800, fontSize: 20),
-                    ),
-                    Text(
-                      "Followers",
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-                    )
-                  ],
+                  ))
+            ],
+          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
+        );
+  }
+
+  Stack MiddleVertScroll() {
+    return Stack(
+      children: [
+        Positioned(
+            left: 60, child: Lottie.asset('assets/127223-autumn-plants.json')),
+        const Positioned(
+          top: 80,
+          left: 30,
+          child: CircleAvatar(
+            backgroundColor: Colors.transparent,
+            backgroundImage: AssetImage("assets/bg.jpg"),
+            radius: 35,
+          ),
+        ),
+        Positioned(
+          top: 70,
+          left: 120,
+          child: SizedBox(
+            width: 245,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Texas Foundation Educative Society of Social Welfare",
+                  style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                      fontSize: 18),
                 ),
-              ),
-              Positioned(
-                top: 100,
-                child: Scaffold(
-                  body: SingleChildScrollView(
-                      physics: BouncingScrollPhysics(),
-                      child:Column(
-                        children: [
-                          Text("wrf"),
-                        ],
-                      )
+                Text(
+                  "U.S.A California STH WH",
+                  style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      color: Colors.white.withOpacity(0.8)),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Positioned(
+            top: 190,
+            left: 20,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "17K",
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 20,
                   ),
                 ),
+                Text(
+                  "Volunteers",
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                )
+              ],
+            )),
+        Positioned(
+          top: 190,
+          left: 130,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                "15000",
+                style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w800, fontSize: 20),
+              ),
+              Text(
+                "Followers",
+                style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
               )
-            ]),
-      ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
+class PanelWidget extends StatelessWidget {
+  final ScrollController controller;
+  PanelWidget({Key? key, required this.controller}) : super(key: key);
+  int likeCount = 17;
+  int index = 5;
+  bool isLiked = true;
 
-//
-// class StandardGrid extends StatelessWidget {
-//   const StandardGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return GridView.builder(
-//       itemCount: imageList.length,
-//       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//         crossAxisCount: 3,
-//         mainAxisSpacing: 8,
-//         crossAxisSpacing: 8,
-//       ),
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//     );
-//   }
-// }
-//
-// class StandardStaggeredGrid extends StatelessWidget {
-//   const StandardStaggeredGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return StaggeredGridView.countBuilder(
-//       crossAxisCount: 3,
-//       itemCount: imageList.length,
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//       staggeredTileBuilder: (index) => StaggeredTile.count(1, 1),
-//       mainAxisSpacing: 8.0,
-//       crossAxisSpacing: 8.0,
-//     );
-//   }
-// }
-//
-// class InstagramSearchGrid extends StatelessWidget {
-//   const InstagramSearchGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return StaggeredGridView.countBuilder(
-//       crossAxisCount: 3,
-//       itemCount: imageList.length,
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//       staggeredTileBuilder: (index) => StaggeredTile.count(
-//           (index % 7 == 0) ? 2 : 1, (index % 7 == 0) ? 2 : 1),
-//       mainAxisSpacing: 8.0,
-//       crossAxisSpacing: 8.0,
-//     );
-//   }
-// }
-//
-// class PinterestGrid extends StatelessWidget {
-//   const PinterestGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return StaggeredGridView.countBuilder(
-//       crossAxisCount: 2,
-//       itemCount: imageList.length,
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//       staggeredTileBuilder: (index) => StaggeredTile.fit(1),
-//       mainAxisSpacing: 8.0,
-//       crossAxisSpacing: 8.0,
-//     );
-//   }
-// }
-//
-// class ImageCard extends StatelessWidget {
-//   const ImageCard({required this.imageData});
-//
-//   final ImageData imageData;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return ClipRRect(
-//       borderRadius: BorderRadius.circular(16.0),
-//       child: Image.network(imageData.imageUrl, fit: BoxFit.cover),
-//     );
-//   }
-// }
-// import 'package:flutter/material.dart';
-// import 'package:google_fonts/google_fonts.dart';
-// import 'package:lottie/lottie.dart';
-// import 'package:ngokraft/subPages/gallery.dart';
-//
-// import '../../image_data.dart';
-//
-// class Profile extends StatefulWidget {
-//   const Profile({Key? key}) : super(key: key);
-//
-//   @override
-//   State<Profile> createState() => _ProfileState();
-// }
-//
-// class _ProfileState extends State<Profile> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return const Scaffold(
-//         backgroundColor: Colors.black,
-//         body: BackgroundStack()
-//     );
-//   }
-// }
-//
-// class BackgroundStack extends StatefulWidget {
-//   const BackgroundStack({Key? key}) : super(key: key);
-//
-//   @override
-//   State<BackgroundStack> createState() => _BackgroundStackState();
-// }
-//
-// class _BackgroundStackState extends State<BackgroundStack> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Material(
-//       child: Scaffold(
-//         backgroundColor: Colors.black,
-//         body: Stack(
-//             children: [
-//               Positioned(
-//                   left: 60, child: Lottie.asset('assets/127223-autumn-plants.json')),
-//               const Positioned(
-//                 top: 80,
-//                 left: 30,
-//                 child: CircleAvatar(
-//                   backgroundColor: Colors.transparent,
-//                   backgroundImage: AssetImage("assets/bg.jpg"),
-//                   radius: 35,
-//                 ),
-//               ),
-//               Positioned(
-//                 top: 70,
-//                 left: 120,
-//                 child: SizedBox(
-//                   width: 245,
-//                   child: Column(
-//                     mainAxisAlignment: MainAxisAlignment.start,
-//                     crossAxisAlignment: CrossAxisAlignment.start,
-//                     children: [
-//                       Text(
-//                         "Texas Foundation Educative Society of Social Welfare",
-//                         style: GoogleFonts.poppins(
-//                             fontWeight: FontWeight.w700,
-//                             color: Colors.white,
-//                             fontSize: 18),
-//                       ),
-//                       Text(
-//                         "U.S.A California STH WH",
-//                         style: GoogleFonts.poppins(
-//                             fontWeight: FontWeight.bold,
-//                             fontSize: 12,
-//                             color: Colors.white.withOpacity(0.8)),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               ),
-//               Positioned(
-//                   top: 190,
-//                   left: 20,
-//                   child: Column(
-//                     mainAxisAlignment: MainAxisAlignment.center,
-//                     crossAxisAlignment: CrossAxisAlignment.center,
-//                     children: [
-//                       Text(
-//                         "17K",
-//                         style: GoogleFonts.poppins(
-//                           fontWeight: FontWeight.w800,
-//                           fontSize: 20,
-//                         ),
-//                       ),
-//                       Text(
-//                         "Volunteers",
-//                         style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-//                       )
-//                     ],
-//                   )),
-//               Positioned(
-//                 top: 190,
-//                 left: 130,
-//                 child: Column(
-//                   mainAxisAlignment: MainAxisAlignment.center,
-//                   crossAxisAlignment: CrossAxisAlignment.center,
-//                   children: [
-//                     Text(
-//                       "15000",
-//                       style: GoogleFonts.poppins(
-//                           fontWeight: FontWeight.w800, fontSize: 20),
-//                     ),
-//                     Text(
-//                       "Followers",
-//                       style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-//                     )
-//                   ],
-//                 ),
-//               ),
-//               Positioned(
-//                 top: 100,
-//                 child: Scaffold(
-//                   body: SingleChildScrollView(
-//                       physics: BouncingScrollPhysics(),
-//                       child:Column(
-//                         children: [
-//                           Text("wrf"),
-//                         ],
-//                       )
-//                   ),
-//                 ),
-//               )
-//             ]),
-//       ),
-//     );
-//   }
-// }
-//
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: EdgeInsets.zero,
+    controller: controller,
+    children: <Widget>[
+      buildAboutText(),
+    ],
+  );
 
-//
-// class StandardGrid extends StatelessWidget {
-//   const StandardGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return GridView.builder(
-//       itemCount: imageList.length,
-//       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//         crossAxisCount: 3,
-//         mainAxisSpacing: 8,
-//         crossAxisSpacing: 8,
-//       ),
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//     );
-//   }
-// }
-//
-// class StandardStaggeredGrid extends StatelessWidget {
-//   const StandardStaggeredGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return StaggeredGridView.countBuilder(
-//       crossAxisCount: 3,
-//       itemCount: imageList.length,
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//       staggeredTileBuilder: (index) => StaggeredTile.count(1, 1),
-//       mainAxisSpacing: 8.0,
-//       crossAxisSpacing: 8.0,
-//     );
-//   }
-// }
-//
-// class InstagramSearchGrid extends StatelessWidget {
-//   const InstagramSearchGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return StaggeredGridView.countBuilder(
-//       crossAxisCount: 3,
-//       itemCount: imageList.length,
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//       staggeredTileBuilder: (index) => StaggeredTile.count(
-//           (index % 7 == 0) ? 2 : 1, (index % 7 == 0) ? 2 : 1),
-//       mainAxisSpacing: 8.0,
-//       crossAxisSpacing: 8.0,
-//     );
-//   }
-// }
-//
-// class PinterestGrid extends StatelessWidget {
-//   const PinterestGrid({required Key key}) : super(key: key);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return StaggeredGridView.countBuilder(
-//       crossAxisCount: 2,
-//       itemCount: imageList.length,
-//       itemBuilder: (context, index) => ImageCard(
-//         imageData: imageList[index],
-//       ),
-//       staggeredTileBuilder: (index) => StaggeredTile.fit(1),
-//       mainAxisSpacing: 8.0,
-//       crossAxisSpacing: 8.0,
-//     );
-//   }
-// }
-//
-// class ImageCard extends StatelessWidget {
-//   const ImageCard({required this.imageData});
-//
-//   final ImageData imageData;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return ClipRRect(
-//       borderRadius: BorderRadius.circular(16.0),
-//       child: Image.network(imageData.imageUrl, fit: BoxFit.cover),
-//     );
-//   }
-// }
-
-
-
+  buildAboutText() => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: double.maxFinite,
+          width: 370,
+          child: Padding(
+            padding: const EdgeInsets.all(0.0),
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 3,
+                  left: 270,
+                  child: InkWell(
+                    child: Container(
+                      height: 28,
+                      width: 70,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(25),
+                          color: Colors.green,
+                          boxShadow: [
+                            BoxShadow(
+                                offset: const Offset(0, 4),
+                                blurRadius: 20,
+                                color: Colors.black.withOpacity(0.5))
+                          ]
+                        //             boxShadow:[
+                        //             BoxShadow(
+                        //             offset: Offset(0,4),
+                        //     blurRadius: 20,
+                        //     color: Colors.black.withOpacity(0.5)
+                        // )
+                      ),
+                      child: Center(
+                        child: Text(
+                          "Follow",
+                          style: GoogleFonts.poppins(
+                              color: const Color(0xFFFEFFED),
+                              fontWeight: FontWeight.w600),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 5,
+                  left: 2,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.transparent,
+                    backgroundImage: AssetImage(hswid[index].logoOfKraft),
+                    radius: 25,
+                  ),
+                ),
+                Positioned(
+                  top: 2,
+                  left: 60,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 0, horizontal: 0),
+                        child: SizedBox(
+                          width: 240,
+                          child: Text(
+                            hswid[index].nameOfKraft,
+                            style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                                color: const Color(0xFFF3F0DF),
+                                shadows: [
+                                  const Shadow(
+                                    color: Colors.black,
+                                    offset: Offset(2.0, 2.0),
+                                    blurRadius: 85,
+                                  )
+                                ]),
+                            maxLines: 2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                    top: 100,
+                    left: 20,
+                    child: Text(
+                      "Description",
+                      style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                          color: Colors.white60),
+                    )),
+              ],
+            ),
+          ),
+        )
+      ],
+    ),
+  );
+}

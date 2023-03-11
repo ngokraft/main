@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ngokraft/routes/mainRoutes.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -22,50 +23,15 @@ class _DonationsState extends State<Donations> {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      initialIndex: 0,
-      length: tabs.length,
-      child: Material(
-        child: Scaffold(
-          backgroundColor: Colors.black,
-          appBar: AppBar(
-            automaticallyImplyLeading: false,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            centerTitle: false,
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text("Donations",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold)),
-                InkWell(
-                  onTap: () =>
-                      Navigator.pushNamed(context, RouteMe.refreshDonAnimation),
-                  child: Shimmer.fromColors(
-                      highlightColor: const Color(0xFF00F9FF),
-                      baseColor: const Color(0xFF0078FF),
-                      child: Text(
-                        "Top Donators",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blueAccent,
-                            fontSize: 15),
-                      )),
-                )
-              ],
-            ),
-          ),
-          body: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: ListView(
-              children: [
-                _CategoryMain(tabs: tabs),
-                SizedBox(height: 600, child: buildSlidingUpPanel(context)),
-              ],
-            ),
+    return Material(
+      child: Scaffold(
+        backgroundColor: Color(0xFF23262B),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 15.h),
+          child: ListView(
+            children: [
+              SizedBox(height: 600.h, child: buildSlidingUpPanel(context)),
+            ],
           ),
         ),
       ),
@@ -74,8 +40,8 @@ class _DonationsState extends State<Donations> {
 
   SlidingUpPanel buildSlidingUpPanel(BuildContext context) {
     return SlidingUpPanel(
-      maxHeight: MediaQuery.of(context).size.height * 0.6,
-      minHeight: 150,
+      maxHeight: 400.h,
+      minHeight: 150.h,
       parallaxEnabled: true,
       parallaxOffset: 0.5,
       body: middleVertScroll(),
@@ -124,7 +90,7 @@ class _DonationsState extends State<Donations> {
                           ),
                         ),
                         Positioned(
-                          top: 240,
+                          top: 240.h,
                           child: ClipRRect(
                             borderRadius: const BorderRadius.only(
                               topLeft: Radius.circular(38),
@@ -136,7 +102,7 @@ class _DonationsState extends State<Donations> {
                               decoration: const BoxDecoration(
                                   color: Colors.transparent),
                               width: MediaQuery.of(context).size.width / 1.06,
-                              height: 70,
+                              height: 70.h,
                               child: Stack(
                                 children: [
                                   BackdropFilter(
@@ -149,36 +115,35 @@ class _DonationsState extends State<Donations> {
                                             backgroundColor: Colors.transparent,
                                             backgroundImage: AssetImage(
                                                 hswid[index].logoOfKraft),
-                                            radius: 30,
+                                            radius: 30.r,
                                           ),
-                                          const SizedBox(
-                                            width: 10,
+                                          SizedBox(
+                                            width: 10.w,
                                           ),
                                           Column(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.start,
                                             children: [
                                               Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        vertical: 5,
-                                                        horizontal: 0),
+                                                padding: EdgeInsets.symmetric(
+                                                    vertical: 5.h,
+                                                    horizontal: 0.w),
                                                 child: SizedBox(
-                                                  width: 240,
+                                                  width: 240.w,
                                                   child: Text(
                                                     hswid[index].nameOfKraft,
                                                     style: GoogleFonts.poppins(
                                                         fontWeight:
                                                             FontWeight.bold,
-                                                        fontSize: 16,
+                                                        fontSize: 16.sp,
                                                         color: const Color(
                                                             0xFFF3F0DF),
                                                         shadows: [
-                                                          const Shadow(
+                                                          Shadow(
                                                             color: Colors.black,
                                                             offset: Offset(
                                                                 2.0, 2.0),
-                                                            blurRadius: 85,
+                                                            blurRadius: 85.r,
                                                           )
                                                         ]),
                                                     maxLines: 2,
@@ -197,7 +162,7 @@ class _DonationsState extends State<Donations> {
                           ),
                         ),
                         Positioned(
-                          top: 330,
+                          top: 330.h,
                           child: Container(
                             width: MediaQuery.of(context).size.width / 1.1,
                             child: Row(
@@ -206,13 +171,13 @@ class _DonationsState extends State<Donations> {
                                 Text(
                                   "2700864",
                                   style: GoogleFonts.poppins(
-                                      fontSize: 15,
+                                      fontSize: 15.sp,
                                       fontWeight: FontWeight.w600),
                                 ),
                                 Text(
                                   "3000000",
                                   style: GoogleFonts.poppins(
-                                      fontSize: 15,
+                                      fontSize: 15.sp,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.blue),
                                 ),
@@ -221,13 +186,13 @@ class _DonationsState extends State<Donations> {
                           ),
                         ),
                         Positioned(
-                            top: 360,
-                            left: 250,
+                            top: 360.h,
+                            left: 250.w,
                             child: CircularPercentIndicator(
-                              radius: 30,
+                              radius: 30.r,
                               percent: 0.3,
                               circularStrokeCap: CircularStrokeCap.round,
-                              lineWidth: 10,
+                              lineWidth: 10.w,
                               progressColor: const Color(0xFFFEFFED),
                               backgroundColor: Colors.white.withOpacity(0.3),
                               animation: true,
@@ -237,15 +202,15 @@ class _DonationsState extends State<Donations> {
                                 style: GoogleFonts.poppins(
                                     fontWeight: FontWeight.bold,
                                     color: const Color(0xFFFEFFED),
-                                    fontSize: 12),
+                                    fontSize: 12.sp),
                               ),
                               // footer: Text("37%",style: GoogleFonts.poppins(fontWeight: FontWeight.bold,color: const Color(0xFFFEFFED)),),
                             )),
                         Positioned(
-                            top: 320,
-                            left: 2,
+                            top: 320.h,
+                            left: 2.w,
                             child: LinearPercentIndicator(
-                              lineHeight: 10,
+                              lineHeight: 10.h,
                               animation: true,
                               animationDuration: 1000,
                               width: MediaQuery.of(context).size.width / 1.1,
@@ -255,8 +220,8 @@ class _DonationsState extends State<Donations> {
                               barRadius: const Radius.circular(38),
                             )),
                         Positioned(
-                          top: 360,
-                          left: 15,
+                          top: 360.h,
+                          left: 15.w,
                           child: Container(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -265,14 +230,14 @@ class _DonationsState extends State<Donations> {
                                 Text(
                                   "Volunteers",
                                   style: GoogleFonts.poppins(
-                                      fontSize: 15,
+                                      fontSize: 15.sp,
                                       fontWeight: FontWeight.w600,
                                       color: const Color(0xFFFEFFED)),
                                 ),
                                 Text(
                                   "2800",
                                   style: GoogleFonts.poppins(
-                                      fontSize: 20,
+                                      fontSize: 20.sp,
                                       fontWeight: FontWeight.bold),
                                 ),
                               ],
@@ -280,8 +245,8 @@ class _DonationsState extends State<Donations> {
                           ),
                         ),
                         Positioned(
-                          top: 360,
-                          left: 130,
+                          top: 360.h,
+                          left: 130.w,
                           child: Container(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -290,14 +255,14 @@ class _DonationsState extends State<Donations> {
                                 Text(
                                   "Followers",
                                   style: GoogleFonts.poppins(
-                                      fontSize: 15,
+                                      fontSize: 15.sp,
                                       fontWeight: FontWeight.w600,
                                       color: const Color(0xFFFEFFED)),
                                 ),
                                 Text(
                                   "297800",
                                   style: GoogleFonts.poppins(
-                                      fontSize: 20,
+                                      fontSize: 20.sp,
                                       fontWeight: FontWeight.bold),
                                 ),
                               ],
@@ -305,11 +270,11 @@ class _DonationsState extends State<Donations> {
                           ),
                         ),
                         Positioned(
-                          top: 425,
-                          left: 5,
+                          top: 425.h,
+                          left: 5.w,
                           child: Container(
                             width: MediaQuery.of(context).size.width / 1.1,
-                            height: 130,
+                            height: 130.h,
                             decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(15)),
@@ -317,8 +282,8 @@ class _DonationsState extends State<Donations> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 7, vertical: 0),
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 7.w, vertical: 0.h),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -375,7 +340,7 @@ class _CategoryMain extends StatelessWidget {
                 (tab) => Tab(
                   icon: Text(tab,
                       style: GoogleFonts.poppins(
-                          fontSize: 15,
+                          fontSize: 15.sp,
                           fontWeight: FontWeight.bold,
                           color: const Color(0xFFF6F2E7))),
                 ),
@@ -474,31 +439,31 @@ class PanelWidget extends StatelessWidget {
           children: [
             SizedBox(
               height: double.maxFinite,
-              width: 370,
+              width: 370.w,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                 child: Stack(
                   children: [
-                    const Positioned(
-                        top: 0,
-                        left: 150,
+                    Positioned(
+                        top: 0.h,
+                        left: 150.w,
                         child: SizedBox(
-                            height: 10,
-                            width: 50,
+                            height: 10.h,
+                            width: 50.w,
                             child: Icon(
                               Icons.horizontal_rule_rounded,
-                              size: 40,
+                              size: 40.sp,
                               color: Colors.grey,
                             ))),
                     Positioned(
-                      left: 210,
-                      top: 28,
+                      left: 210.w,
+                      top: 28.h,
                       child: InkWell(
                         onTap: () {},
                         child: Container(
                           clipBehavior: Clip.hardEdge,
-                          width: 130,
-                          height: 62,
+                          width: 130.w,
+                          height: 62.h,
                           decoration: const BoxDecoration(
                               color: Colors.green,
                               borderRadius: BorderRadius.only(
@@ -515,11 +480,14 @@ class PanelWidget extends StatelessWidget {
                                 Text(
                                   "Donate Us",
                                   style: GoogleFonts.poppins(
-                                      fontWeight: FontWeight.bold),
+                                      fontWeight: FontWeight.bold
+                                  ,fontSize: 15.sp
+                                  ),
                                 ),
-                                const Icon(
+                                 Icon(
                                   Icons.verified_user_rounded,
                                   color: Color(0xFFF6F2E7),
+                                  size: 25.sp,
                                 ),
                               ],
                             ),
@@ -528,34 +496,34 @@ class PanelWidget extends StatelessWidget {
                       ),
                     ),
                     Positioned(
-                        top: 100,
-                        left: 20,
+                        top: 100.h,
+                        left: 20.w,
                         child: Text(
                           "Description",
                           style: GoogleFonts.poppins(
                               fontWeight: FontWeight.bold,
-                              fontSize: 20,
+                              fontSize: 20.sp,
                               color: Colors.white60),
                         )),
                     Positioned(
-                        top: 140,
-                        left: 20,
+                        top: 140.h,
+                        left: 20.w,
                         child: SizedBox(
-                            width: 330,
+                            width: 330.w,
                             child: Text(
                               "The markup language called wikitext, also known as wiki markup or wikicode, consists of the syntax and keywords used by the MediaWiki software to format a page. (Note the lowercase spelling of these terms.)[a] To learn how to see this hypertext markup, and to save an edit, see Help:Editing. Generally, coding can be copied and pasted, without writing new code. There is a short list of markup and tips at Help:Cheatsheet.",
                               style: GoogleFonts.figtree(
                                   fontWeight: FontWeight.w400,
-                                  fontSize: 15,
+                                  fontSize: 15.sp,
                                   color:
                                       const Color(0xFFEBE9DA).withOpacity(0.8)),
                             ))),
                     Positioned(
-                      top: 25,
-                      left: 8,
+                      top: 25.h,
+                      left: 8.w,
                       child: SizedBox(
-                        width: 202,
-                        height: 65,
+                        width: 202.w,
+                        height: 65.h,
                         child: ListView(
                           physics: const NeverScrollableScrollPhysics(),
                           reverse: true,

@@ -154,7 +154,7 @@ class _newPassState extends State<newPass> {
                             text: 'Next',
                             onTap: () {
                               if(_formKey.currentState!.validate()==true){
-                                Get.to(() => const StartPage());
+                                // Get.to(() =>  StartPage());
                               }
                             },
                           ),

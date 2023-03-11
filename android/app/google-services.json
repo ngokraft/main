@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:911367822438:android:4e529cd85f3570e376a1a7",
         "android_client_info": {
-          "package_name": "com.example.ngokraft"
+          "package_name": "com.ngokraft.rishiaditya"
         }
       },
       "oauth_client": [
@@ -34,7 +34,7 @@
               "client_id": "911367822438-d5d5pfsgc9e8u5qnici6sd613s11j5gb.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.ngokraft"
+                "bundle_id": "com.ngokraft.rishaditya"
               }
             }
           ]
