@@ -1,20 +1,45 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
-import 'package:ngokraft/pages/Home/HomeScreen.dart';
 import 'package:ngokraft/pages/login/phoneVerify.dart';
 import 'package:ngokraft/pages/login/signup_page.dart';
 import 'package:ngokraft/pages/login/theme_colors.dart';
 import 'package:ngokraft/routes/bottomNav.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../blocs/internet_bloc.dart';
 import '../emailVerify.dart';
 import '../font_size.dart';
 import '../main_button.dart';
-import 'loginViaPhone.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -30,45 +55,9 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<InternetBloc, InternetState>(
-      listener: (context, state) {
-        if (state is InternetGainedState) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Container(
-                height: 40,
-                width: 50,
-                decoration: BoxDecoration(color: Colors.green,borderRadius: BorderRadius.circular(30),image: DecorationImage(image: AssetImage("assets/vecteezy_tropical-green-leaf-pattern-background_8475683_965.png"),fit: BoxFit.cover)),
-                child: Center(
-                    child: Text("Connected!!!",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFFF6F3DE))))),
-            behavior: SnackBarBehavior.floating,
-            backgroundColor: Colors.transparent,
-          ));
-        } else if (state is InternetLostState) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Container(
-                height: 40,
-                width: 50,
-                decoration: BoxDecoration(color: Colors.redAccent,borderRadius: BorderRadius.circular(30)),
-                child: Center(
-                    child: Text("Disconnected!!!",
-                        style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFFF6F3DE))))),
-            behavior: SnackBarBehavior.floating,
-            backgroundColor: Colors.transparent,
-          ));
-        } else {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text("Loading")));
-        }
-      },
-      child: Scaffold(
-        backgroundColor: Colors.black,
-        body: safearea(context),
-      ),
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: safearea(context),
     );
   }
 
@@ -80,51 +69,39 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             ///Lottie Animation
             lottieanimation(),
-            SingleChildScrollView(
-              physics: BouncingScrollPhysics(
-                  parent: AlwaysScrollableScrollPhysics()),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(30, 40, 30, 30),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(30, 40, 30, 30),
+                  ngokrafttext(),
+                  logintoyouraccountText(),
+                  const SizedBox(height: 70),
+                  Form(
+                    key: _formKey,
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ngokrafttext(),
-                        logintoyouraccountText(),
+                        ///Email Input Field
+                        emailVerifyFormField(),
+                        const SizedBox(height: 16),
+
+                        ///Password Input Field
+                        passwordVerifyFormField(),
+
+                        ///Forget Password Button
+                        forgetPassword(context),
                         const SizedBox(height: 70),
-                        Form(
-                          key: _formKey,
-                          child: Column(
-                            children: [
-                              ///Email Input Field
-                              emailVerifyFormField(),
-                              const SizedBox(height: 16),
 
-                              ///Password Input Field
-                              passwordVerifyFormField(),
+                        ///Login Button
+                        loginButton(),
+                        const SizedBox(height: 16),
 
-                              ///Forget Password Button
-                              forgetPassword(context),
-                              const SizedBox(height: 15),
-
-                              ///Login Button
-                              loginButton(),
-                              const SizedBox(height: 10),
-
-                              ///Login With Google
-                              loginWithGoogle(),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              loginWithPhone(),
-                            ],
-                          ),
-                        ),
-                        dontHaveAccountText(context)
+                        ///Login With Google
+                        loginWithGoogle(),
                       ],
                     ),
                   ),
+                  dontHaveAccountText(context)
                 ],
               ),
             ),
@@ -133,30 +110,22 @@ class _LoginPageState extends State<LoginPage> {
       ),
     );
   }
-
   //contains Signup Text Button
   Padding dontHaveAccountText(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(top: 10.h),
+      padding: const EdgeInsets.only(top: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(
-            width: 300.w,
-            child: Align(
-               alignment: Alignment.center,
-              child: Text(
-                "This App is a prototype, you can login with the detailes mentioned above",
-                style: GoogleFonts.poppins(
-                  color: ThemeColors.whiteTextColor,
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w600,
-                ),
-                textAlign: TextAlign.center,
-              ),
+          Text(
+            "Don't have an account? ",
+            style: GoogleFonts.poppins(
+              color: ThemeColors.whiteTextColor,
+              fontSize: FontSize.medium,
+              fontWeight: FontWeight.w600,
             ),
           ),
-          // signUpButton(context),
+          signUpButton(context),
         ],
       ),
     );
@@ -189,19 +158,8 @@ class _LoginPageState extends State<LoginPage> {
       backgroundColor: ThemeColors.whiteTextColor,
       textColor: ThemeColors.scaffoldBgColor,
       iconPath: "assets/google.png",
-      onTap: () {},
-    );
-  }
 
-  MainButton loginWithPhone() {
-    return MainButton(
-      text: 'Login As Guest',
-      backgroundColor: Colors.pinkAccent.withOpacity(1),
-      textColor: ThemeColors.scaffoldBgColor,
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder:(context) => NavBar(),));
-        // Navigator.push(context,MaterialPageRoute(builder:(context) => loginViaPhone()));
-      },
+      onTap: () {},
     );
   }
 
@@ -225,8 +183,7 @@ class _LoginPageState extends State<LoginPage> {
     return Align(
       alignment: Alignment.centerRight,
       child: Padding(
-        padding:
-            EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.001),
+        padding:  EdgeInsets.only(top: MediaQuery.of(context).size.height*0.001),
         child: InkWell(
           onTap: () {
             showModalBottomSheet<dynamic>(
@@ -240,9 +197,7 @@ class _LoginPageState extends State<LoginPage> {
                           color: const Color(0xFFF6F3DE),
                           borderRadius: BorderRadius.circular(25)),
                       child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal:
-                                MediaQuery.of(context).size.width * 0.04),
+                        padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width*0.04),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -251,34 +206,32 @@ class _LoginPageState extends State<LoginPage> {
                               "Reset Via",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.bold,
-                                  fontSize:
-                                      MediaQuery.of(context).size.height * 0.03,
+                                  fontSize: MediaQuery.of(context).size.height*0.03,
                                   color: Colors.black),
                             ),
                             Text(
                               "Select one of the options given below to reset your password.",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.w500,
-                                  fontSize: MediaQuery.of(context).size.height *
-                                      0.015,
+                                  fontSize: MediaQuery.of(context).size.height*0.015,
                                   color: Colors.black),
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal:
-                                      MediaQuery.of(context).size.width * 0.09),
+                              padding:  EdgeInsets.symmetric(
+                                  horizontal: MediaQuery.of(context).size.width*0.09),
                               child: GestureDetector(
                                 onTap: () {
                                   Get.to(() => const EmailVerify());
                                 },
                                 child: Container(
-                                  height: MediaQuery.of(context).size.height *
-                                      0.065,
+                                  height: MediaQuery.of(context).size.height*0.065,
                                   decoration: BoxDecoration(
                                       color: Colors.pink,
-                                      borderRadius: BorderRadius.circular(15)),
+                                      borderRadius:
+                                          BorderRadius.circular(15)),
                                   child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         "Email",
@@ -295,21 +248,21 @@ class _LoginPageState extends State<LoginPage> {
                               height: 10,
                             ),
                             Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal:
-                                      MediaQuery.of(context).size.width * 0.09),
+                              padding:  EdgeInsets.symmetric(
+                                  horizontal: MediaQuery.of(context).size.width*0.09),
                               child: GestureDetector(
                                 onTap: () {
                                   Get.to(() => const PhoneVerify());
                                 },
                                 child: Container(
-                                  height: MediaQuery.of(context).size.height *
-                                      0.065,
+                                  height: MediaQuery.of(context).size.height*0.065,
                                   decoration: BoxDecoration(
                                       color: Colors.pink,
-                                      borderRadius: BorderRadius.circular(15)),
+                                      borderRadius:
+                                          BorderRadius.circular(15)),
                                   child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         "Phone Number",
@@ -367,10 +320,10 @@ class _LoginPageState extends State<LoginPage> {
         decoration: InputDecoration(
           fillColor: ThemeColors.textFieldBgColor,
           filled: true,
-          hintText: "Kraft@123",
+          hintText: "Password",
           hintStyle: GoogleFonts.poppins(
             color: ThemeColors.textFieldHintColor,
-            fontSize: MediaQuery.of(context).size.height * 0.018,
+            fontSize: MediaQuery.of(context).size.height*0.018,
             fontWeight: FontWeight.w400,
           ),
           border: const OutlineInputBorder(
@@ -407,15 +360,12 @@ class _LoginPageState extends State<LoginPage> {
         decoration: InputDecoration(
           fillColor: ThemeColors.textFieldBgColor,
           filled: true,
-          hintText: "ngokraft@gmail.com",
-          prefixIcon: Icon(
-            Icons.alternate_email_rounded,
-            size: MediaQuery.of(context).size.height * 0.027,
-          ),
+          hintText: "E-mail",
+          prefixIcon:  Icon(Icons.alternate_email_rounded,size: MediaQuery.of(context).size.height*0.027,),
           prefixIconColor: Colors.white.withOpacity(0.5),
           hintStyle: GoogleFonts.poppins(
             color: ThemeColors.textFieldHintColor,
-            fontSize: MediaQuery.of(context).size.height * 0.018,
+            fontSize: MediaQuery.of(context).size.height*0.018,
             fontWeight: FontWeight.w400,
           ),
           border: const OutlineInputBorder(
@@ -432,11 +382,10 @@ class _LoginPageState extends State<LoginPage> {
   //no backend needed
   SizedBox logintoyouraccountText() {
     return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.07,
-      width: MediaQuery.of(context).size.width * 0.6,
+      height: MediaQuery.of(context).size.height*0.07,
+      width: MediaQuery.of(context).size.width*0.6,
       child: Padding(
-        padding:
-            EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.01),
+        padding:  EdgeInsets.only(top: MediaQuery.of(context).size.height*0.01),
         child: Text(
           "Login to your account.",
           style: GoogleFonts.poppins(
@@ -448,7 +397,7 @@ class _LoginPageState extends State<LoginPage> {
                 color: Colors.black,
               )
             ],
-            fontSize: MediaQuery.of(context).size.height * 0.02,
+            fontSize: MediaQuery.of(context).size.height*0.02,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -469,7 +418,7 @@ class _LoginPageState extends State<LoginPage> {
         child: Text(
           "NGOKraft",
           style: GoogleFonts.poppins(
-            fontSize: MediaQuery.of(context).size.height * 0.046,
+            fontSize: MediaQuery.of(context).size.height*0.046,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -477,16 +426,17 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+
   //Background Animation Login Page
   //Responsiveness completed
   //No backend Needed, animation needed to be hardCoded.
   Positioned lottieanimation() {
     return Positioned(
-      right: MediaQuery.of(context).size.width * 0.8,
-      bottom: MediaQuery.of(context).size.height * 0.24,
+      right: MediaQuery.of(context).size.width*0.8,
+      bottom: MediaQuery.of(context).size.height*0.24,
       child: SizedBox(
-          height: MediaQuery.of(context).size.height * 0.75,
-          width: MediaQuery.of(context).size.width * 0.29,
+          height: MediaQuery.of(context).size.height*0.75,
+          width: MediaQuery.of(context).size.width*0.29,
           child:
               Lottie.asset("assets/137560-sea-walk.json", fit: BoxFit.cover)),
     );
